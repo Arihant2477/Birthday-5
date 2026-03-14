@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Magic</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+background:black;
+color:white;
+font-family:Arial;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+overflow:hidden;
+}
+
+/* Twinkling hearts */
+
+.heart{
+position:absolute;
+font-size:16px;
+opacity:0.3;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:0.2; transform:scale(0.8);}
+to{opacity:1; transform:scale(1.2);}
+}
+
+/* input */
+
+input{
+padding:12px;
+border:none;
+border-radius:25px;
+font-size:16px;
+margin-top:10px;
+text-align:center;
+}
+
+button{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff4d6d;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.message{
+margin-top:20px;
+font-size:26px;
+opacity:0;
+transition:1s;
+}
+
+.show{
+opacity:1;
+}
+
+/* confetti pieces */
+
+.confetti{
+position:absolute;
+font-size:20px;
+animation:explode 2.5s linear forwards;
+}
+
+/* explosion animation */
+
+@keyframes explode{
+
+0%{
+transform:translate(0,0) scale(1);
+opacity:1;
+}
+
+100%{
+transform:translate(var(--x), var(--y)) scale(0.5);
+opacity:0;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>A magical birthday surprise 🎁</h2>
+
+<input id="nameInput" placeholder="Enter your name">
+
+<button onclick="startMagic()">Start Surprise</button>
+
+<button onclick="createExplosion()">Celebrate Again 🎉</button>
+
+<div id="result" class="message"></div>
+
+<script>
+
+/* Twinkling hearts background */
+
+for(let i=0;i<80;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top=Math.random()*100+"vh";
+
+heart.style.animationDuration=(1+Math.random()*2)+"s";
+
+document.body.appendChild(heart);
+
+}
+
+/* Show name */
+
+function startMagic(){
+
+let name=document.getElementById("nameInput").value;
+
+if(name===""){name="Friend";}
+
+let result=document.getElementById("result");
+
+result.innerHTML="🎂 Happy Birthday "+name+"! 🎂";
+
+result.classList.add("show");
+
+createExplosion();
+
+}
+
+/* Bomb-style confetti explosion */
+
+function createExplosion(){
+
+for(let i=0;i<80;i++){
+
+let confetti=document.createElement("div");
+
+confetti.className="confetti";
+
+let emojis=["🎉","✨","🎊","💖"];
+
+confetti.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+/* Start position: bottom center */
+
+confetti.style.left="50vw";
+
+confetti.style.top="80vh";
+
+/* Random direction */
+
+let x=(Math.random()*600-300)+"px";
+let y=(Math.random()*-600)+"px";
+
+confetti.style.setProperty("--x",x);
+confetti.style.setProperty("--y",y);
+
+document.body.appendChild(confetti);
+
+setTimeout(()=>{
+confetti.remove();
+},2500);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
